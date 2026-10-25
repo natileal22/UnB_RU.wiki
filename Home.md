@@ -121,7 +121,7 @@
   * Se a geração do PDF falhar, o sistema mostra uma mensagem de erro e não baixa arquivo parcial.
 * **Histórias de Usuário:**
   * H12 (3 pontos): Como administrador geral do sistema, eu quero exportar em PDF o Relatório Global de Operação, para fazer auditoria interna.
-* **Declaração de Uso de IA:** Foi utilizada IA generativa, Claude (Sonnet 5.5 e Haiku 5.5, da Anthropic), na elaboração de rascunhos da história, das regras de negócio, dos cenários BDD e desta seção da Wiki referentes à issue #12, com agentes especializados coordenados pelo Maestri e a skill humanizer-pt-br na redação. Os agentes trabalham em fila, as entregas passam por pareceres de outros agentes de IA e são conferidas no disco, e os prompts constam no histórico das sessões; a estratégia completa está no relatório da Etapa 2. As decisões de domínio são do aluno. Algumas propostas da IA, como exportar só quando há dados no período e a mensagem de falha na geração, ainda dependem de confirmação do grupo. A sintaxe dos cenários também foi verificada com o parser oficial do Gherkin. O texto ainda será revisado pelo aluno antes da entrega.
+* **Declaração de Uso de IA:** Foi utilizada IA generativa, Claude (Sonnet 5.5 e Haiku 5.5, da Anthropic), na elaboração de rascunhos da história, das regras de negócio, dos cenários BDD e desta seção da Wiki.
 
 **Total de Story Points do Kassio na Sprint 1:** 15 (Gestão de restaurantes e catracas: 6; Extrato e Histórico: 4; Histórico Local da Catraca: 2; Exportação em PDF do Relatório de Operação: 3)
 
