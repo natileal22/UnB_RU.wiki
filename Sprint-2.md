@@ -1,0 +1,45 @@
+# Sprint 2: o que foi implementado
+
+Esta página resume a implementação da Sprint 2. As regras de negócio e as histórias de usuário de cada funcionalidade estão em [Sprint 1](Sprint-1), e o resumo com responsáveis está na [página inicial](Home).
+
+## Funcionalidades do Kassio Gandara de Souza
+
+### Extrato e Histórico (#3)
+* Uma tela só, em `/extrato`, com o extrato de recargas (todas, com o status de cada uma) e o histórico de refeições (só acessos liberados do usuário logado), mais o filtro de período (dd/mm/aaaa) e três cartões de resumo.
+* Cada estudante vê apenas os próprios dados. Quem não está logado é redirecionado para o login, e funcionário e administrador recebem 403.
+* Fora do escopo, por não estarem nos cenários: filtros por tipo de refeição, restaurante e forma de acesso, paginação, recibo e o botão de PDF do extrato (issue #11).
+
+### Histórico Local da Catraca (#7)
+* Em `/operador/historico`, lista os acessos das catracas vinculadas ao funcionário, com cartões de passagens e arrecadação, filtro de período e de status, e o motivo da recusa nas linhas bloqueadas.
+* Para isso a catraca ganhou o responsável (`responsavel_id`).
+
+### Gestão de Restaurantes e Catracas (#8)
+* Em `/admin/restaurantes`: cadastro, edição, inativação, reativação e remoção de restaurantes, e cadastro, edição e remoção de catracas, com cartões de totais e um bloco por unidade.
+* O restaurante guarda localização, capacidade e horário de abertura e fechamento. A catraca pode ter a própria janela de funcionamento, dentro do horário do restaurante.
+* Uma catraca com acessos registrados não muda de código nem de restaurante, para não perder o histórico.
+* Fora do escopo: o piso da catraca e os corredores FastPass do protótipo.
+
+### Exportação em PDF do Relatório de Operação (#12)
+* Em `/admin/relatorio/exportar`, exporta o relatório global do período, com filtro opcional de restaurante e de catraca, em um PDF gerado sem gem.
+* Avisa quando não há registros, quando as datas são inválidas ou a geração falha, e nega o acesso a quem não é administrador.
+
+## Telas, navegação e cardápio completo
+
+As telas do Figma seguiram o spike (`etapa2_entregas/SPIKE_VIEWS_RAILS_FIGMA.md` no repositório). O que ainda não existia nas funcionalidades dos outros integrantes foi feito na pasta `app/salvaguarda`, que funciona como reserva: se um integrante entregar o arquivo real, ele passa a valer no lugar do arquivo da reserva, sem conflito.
+
+* **Porta de entrada** em `/`, com os acessos de estudante, operador e administrador, o login e o cadastro.
+* **Home do estudante**, com saldo, tarifa, turno atual e cardápio.
+* **Menu por perfil** em todas as telas do layout básico.
+* **Cardápio completo** em `/cardapio/hoje` (refeição em serviço marcada) e `/cardapio/semana`, que usa uma API própria do cardápio do RU e cai nos dados importados do cardápio quando a API falha.
+
+## Banco de dados e migrações
+* Foram acrescentadas três migrações: `responsavel_id` em `catracas`, os dados do restaurante (localização, capacidade e horários) e o horário de funcionamento da catraca. As colunas novas são opcionais e só acrescentam à tabela `catracas`, sem alterar o que as outras funcionalidades usam.
+* O projeto usa PostgreSQL. O banco de produção fica no Supabase, e os testes rodam em um PostgreSQL local.
+
+## Testes e CI
+* O workflow `CI` do GitHub Actions roda o RSpec completo, todos os arquivos `.feature` do Cucumber e o RuboCop em cada push.
+* Cada funcionalidade tem pelo menos um cenário feliz e os cenários tristes aplicáveis (valores abaixo do limite, acima do máximo, não numéricos, datas inválidas e violações de regra de negócio).
+
+## Pendências conhecidas
+* A exportação em PDF do histórico do estudante (#11) ainda não foi implementada, só os cenários BDD.
+* O logout do estudante e os redirecionamentos depois do login do operador dependem de ajustes na autenticação, que a reserva apenas contorna.
