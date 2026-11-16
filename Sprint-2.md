@@ -45,6 +45,10 @@ A aplicação está no ar em https://unb-ru.onrender.com. O `GET /up` é o healt
 * **CD:** o `cd.yml` do GitHub Actions chama o deploy hook do Render quando o CI passa na `main`. Também dá para disparar à mão em Actions > CD > Run workflow.
 * **Variáveis do serviço:** `RAILS_ENV`, `SECRET_KEY_BASE`, `DATABASE_URL`, `RUBY_VERSION`, `RU_API_TOKEN`, `RU_API_URL` e `SEED_DEMO`. Os valores ficam só no painel do Render, nunca no repositório.
 
+## Contas de demonstração
+
+O site https://unb-ru.onrender.com tem dados fictícios para a avaliação, com todas as contas e senhas na seção "Contas de demonstração" da [página inicial](Home). Em resumo, estudantes entram em `/login` (matrículas `241012345` a `241012349`, senha `Aluno@2026`), funcionários em `/operador/entrar` (`1234567` e `2345678`, senha `Funcionario@2026`) e o administrador também em `/operador/entrar` (`7654321`, senha `Admin@2026`). A Carla Mendes (`241012347`) tem saldo zero e serve para testar a recusa por saldo insuficiente. O primeiro acesso pode levar de 30 a 60 segundos, porque o plano gratuito hiberna.
+
 ## Testes e CI
 * O workflow `CI` do GitHub Actions roda o RSpec completo, todos os arquivos `.feature` do Cucumber e o RuboCop em cada push. Depois que o CI passa na `main`, o workflow `CD` publica no Render.
 * Cada funcionalidade tem pelo menos um cenário feliz e os cenários tristes aplicáveis (valores abaixo do limite, acima do máximo, não numéricos, datas inválidas e violações de regra de negócio).
