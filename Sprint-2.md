@@ -2,6 +2,8 @@
 
 Esta página resume a implementação da Sprint 2. As regras de negócio e as histórias de usuário de cada funcionalidade estão em [Sprint 1](Sprint-1), e o resumo com responsáveis está na [página inicial](Home).
 
+**Kanban da Sprint 2 (Backlog, Doing, Done e Accepted): https://github.com/users/Kassio-Souza/projects/3**
+
 ## Funcionalidades do Kassio Gandara de Souza
 
 ### Extrato e Histórico (#3)

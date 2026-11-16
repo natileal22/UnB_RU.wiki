@@ -1,5 +1,16 @@
 # Wiki - Sprint 2
 
+**Kanban da Sprint 2 (Backlog, Doing, Done e Accepted): https://github.com/users/Kassio-Souza/projects/3**
+
+> ## Aplicação no ar (deploy realizado)
+>
+> **https://unb-ru.onrender.com**
+>
+> - Hospedada no Render (plano gratuito), com banco PostgreSQL no Supabase.
+> - Health check em `/up`.
+> - Carregada com dados e contas de demonstração: veja a seção [Contas de demonstração](#5-contas-de-demonstração).
+> - O primeiro acesso pode levar de 30 a 60 segundos, porque o plano gratuito hiberna depois de 15 minutos sem acesso.
+
 **Grupo:** Grupo 08
 
 **Sprint Entregue:** Sprint 2
@@ -49,7 +60,7 @@ As funcionalidades de FastPass (turnos, cotas e sorteio) são bônus e ficaram f
 
 ## 4. Tecnologias e infraestrutura
 
-A aplicação está no ar em https://unb-ru.onrender.com. O primeiro acesso depois de um tempo parado leva de 30 a 60 segundos, porque o plano gratuito do Render hiberna após 15 minutos sem acesso. O endereço `/up` é o health check.
+O endereço, o health check e o aviso de hibernação estão no bloco "Aplicação no ar", no topo desta página.
 
 * **Linguagem e framework:** Ruby 3.3.12 e Rails 8.1, com Puma como servidor.
 * **Assets:** Propshaft com importmap.
@@ -62,7 +73,7 @@ A aplicação está no ar em https://unb-ru.onrender.com. O primeiro acesso depo
 
 ## 5. Contas de demonstração
 
-Para os monitores e a professora testarem, o site https://unb-ru.onrender.com já está com dados de demonstração. As contas e os dados são fictícios e existem só para a avaliação. O primeiro acesso pode levar de 30 a 60 segundos, porque o plano gratuito do Render hiberna.
+Para os monitores e a professora testarem, o site https://unb-ru.onrender.com já está com dados de demonstração. As contas e os dados são fictícios e existem só para a avaliação. Lembre que o primeiro acesso pode levar de 30 a 60 segundos.
 
 | Perfil | Onde entrar | Matrícula | Senha | Observação |
 |---|---|---|---|---|
