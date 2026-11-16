@@ -34,10 +34,19 @@ As telas do Figma seguiram o spike (`etapa2_entregas/SPIKE_VIEWS_RAILS_FIGMA.md`
 
 ## Banco de dados e migrações
 * Foram acrescentadas três migrações: `responsavel_id` em `catracas`, os dados do restaurante (localização, capacidade e horários) e o horário de funcionamento da catraca. As colunas novas são opcionais e só acrescentam à tabela `catracas`, sem alterar o que as outras funcionalidades usam.
-* O projeto usa PostgreSQL. O banco de produção fica no Supabase, e os testes rodam em um PostgreSQL local.
+* O projeto usa PostgreSQL. O banco de produção fica no Supabase (Session Pooler, porta 5432, SSL obrigatório), e os testes rodam em um PostgreSQL local.
+
+## Deploy
+
+A aplicação está no ar em https://unb-ru.onrender.com. O `GET /up` é o health check, e o primeiro acesso depois de um tempo parado leva de 30 a 60 segundos, porque o plano gratuito do Render hiberna após 15 minutos sem acesso.
+
+* **Render:** web service gratuito, região Oregon, branch `sprint-2`. O `render.yaml` descreve o serviço, e o `bin/render-build.sh` instala as gems, compila os assets, roda as migrations e importa o cardápio.
+* **Supabase:** guarda o banco de produção. A conexão é pelo Session Pooler (IPv4, porta 5432, SSL obrigatório).
+* **CD:** o `cd.yml` do GitHub Actions chama o deploy hook do Render quando o CI passa na `main`. Também dá para disparar à mão em Actions > CD > Run workflow.
+* **Variáveis do serviço:** `RAILS_ENV`, `SECRET_KEY_BASE`, `DATABASE_URL`, `RUBY_VERSION`, `RU_API_TOKEN`, `RU_API_URL` e `SEED_DEMO`. Os valores ficam só no painel do Render, nunca no repositório.
 
 ## Testes e CI
-* O workflow `CI` do GitHub Actions roda o RSpec completo, todos os arquivos `.feature` do Cucumber e o RuboCop em cada push.
+* O workflow `CI` do GitHub Actions roda o RSpec completo, todos os arquivos `.feature` do Cucumber e o RuboCop em cada push. Depois que o CI passa na `main`, o workflow `CD` publica no Render.
 * Cada funcionalidade tem pelo menos um cenário feliz e os cenários tristes aplicáveis (valores abaixo do limite, acima do máximo, não numéricos, datas inválidas e violações de regra de negócio).
 
 ## Pendências conhecidas

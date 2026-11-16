@@ -12,7 +12,7 @@
 * Isabela de Souza - 190088931
 * Adriano Lopes - 170097960
 
-**Links:** [Repositório do grupo](https://github.com/natileal22/UnB_RU) · [Kanban da Sprint 2](https://github.com/users/Kassio-Souza/projects/3) · [README com instruções de execução](https://github.com/natileal22/UnB_RU/blob/feat/sprint2-kassio/README.MD) · [Wiki da Sprint 1](Sprint-1) · [Detalhes da Sprint 2](Sprint-2)
+**Links:** [Aplicação no ar](https://unb-ru.onrender.com) · [Repositório do grupo](https://github.com/natileal22/UnB_RU) · [Kanban da Sprint 2](https://github.com/users/Kassio-Souza/projects/3) · [README com instruções de execução](https://github.com/natileal22/UnB_RU/blob/feat/sprint2-kassio/README.MD) · [Wiki da Sprint 1](Sprint-1) · [Detalhes da Sprint 2](Sprint-2)
 
 ---
 
@@ -46,3 +46,16 @@ As funcionalidades de FastPass (turnos, cotas e sorteio) são bônus e ficaram f
 * **Política de Branching:** A partir da branch da sprint (`sprint-2`), cada membro cria uma branch isolada de feature ou fix. Ao terminar, abre um Pull Request de volta para a branch da sprint, e no fim o grupo abre o Pull Request da sprint para a `main` do repositório principal.
 * **Política de Revisão:** Todo Pull Request é revisado e aprovado por pelo menos um membro diferente do grupo antes do merge.
 * **Testes:** cada funcionalidade tem cenários BDD (Cucumber, com Capybara) e testes RSpec de model, service e request. O CI roda todos eles e o RuboCop a cada push.
+
+## 4. Tecnologias e infraestrutura
+
+A aplicação está no ar em https://unb-ru.onrender.com. O primeiro acesso depois de um tempo parado leva de 30 a 60 segundos, porque o plano gratuito do Render hiberna após 15 minutos sem acesso. O endereço `/up` é o health check.
+
+* **Linguagem e framework:** Ruby 3.3.12 e Rails 8.1, com Puma como servidor.
+* **Assets:** Propshaft com importmap.
+* **Banco de dados:** PostgreSQL gerenciado no Supabase, conectado pelo Session Pooler (IPv4, porta 5432, SSL obrigatório). Os testes usam um PostgreSQL local.
+* **Hospedagem:** Render, web service gratuito, região Oregon, branch `sprint-2`.
+* **CI e CD:** GitHub Actions. O `ci.yml` roda RSpec, Cucumber e RuboCop, e o `cd.yml` dispara o deploy no Render pelo deploy hook quando o CI passa na `main`.
+* **Testes e qualidade:** RSpec e Cucumber com Capybara (rack_test), e RuboCop.
+* **Protótipo:** telas no Figma.
+* **Acesso:** estudantes entram em `/login`, e funcionários e administradores em `/operador/entrar` (o administrador também é funcionário, então a porta de entrada é a mesma).
