@@ -23,7 +23,7 @@
 * Isabela de Souza - 190088931
 * Adriano Lopes - 170097960
 
-**Links:** [Aplicação no ar](https://unb-ru.onrender.com) · [Repositório do grupo](https://github.com/natileal22/UnB_RU) · [Kanban da Sprint 2](https://github.com/users/Kassio-Souza/projects/3) · [README com instruções de execução](https://github.com/natileal22/UnB_RU/blob/feat/sprint2-kassio/README.MD) · [Wiki da Sprint 1](Sprint-1) · [Detalhes da Sprint 2](Sprint-2)
+**Links:** [Aplicação no ar](https://unb-ru.onrender.com) · [Repositório do grupo](https://github.com/natileal22/UnB_RU) · [Kanban da Sprint 2](https://github.com/users/Kassio-Souza/projects/3) · [README com instruções de execução](https://github.com/natileal22/UnB_RU/blob/feat/sprint2-kassio/README.MD) · [Wiki da Sprint 1](Sprint-1) · [Detalhes da Sprint 2](Sprint-2) · [Sprint 3: refatoração e documentação](Sprint-3)
 
 ---
 
